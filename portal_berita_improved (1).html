@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal Berita - BeritaPlus</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .login-container {
+            background-color: #2d3748;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .login-header h1 {
+            color: #4299e1;
+        }
+
+        body.dark-mode .form-control {
+            background-color: #374151;
+            border-color: #4a5568;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .form-control:focus {
+            border-color: #4299e1;
+            background-color: #374151;
+        }
+
+        body.dark-mode .admin-header {
+            background-color: #2d3748;
+            border-bottom: 1px solid #4a5568;
+        }
+
+        body.dark-mode .header-left h1 {
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .card {
+            background-color: #2d3748;
+            border: 1px solid #4a5568;
+        }
+
+        body.dark-mode .card-header {
+            background: linear-gradient(135deg, #374151, #4a5568);
+            border-bottom: 1px solid #4a5568;
+        }
+
+        body.dark-mode .card-header h2 {
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .stat-card {
+            background-color: #2d3748;
+            border: 1px solid #4a5568;
+        }
+
+        body.dark-mode .stat-info p {
+            color: #a0aec0;
+        }
+
+        body.dark-mode .table th {
+            background-color: #374151;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .table td {
+            color: #e2e8f0;
+            border-bottom-color: #4a5568;
+        }
+
+        body.dark-mode .table tr:hover {
+            background-color: #374151;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Login Page */
+        .login-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a365d 0%, #2d3748 100%);
+        }
+
+        .login-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            padding: 2.5rem;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header h1 {
+            font-size: 1.8rem;
+            color: #1a365d;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            color: #718096;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #4299e1;
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background-color: #3182ce;
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e0;
+        }
+
+        .btn-success {
+            background-color: #48bb78;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #38a169;
+        }
+
+        .btn-danger {
+            background-color: #f56565;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #e53e3e;
+        }
+
+        .btn-warning {
+            background-color: #ed8936;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #dd6b20;
+        }
+
+        /* Admin Layout */
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .admin-sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #1a365d 0%, #2c5282 100%);
+            color: white;
+            transition: all 0.3s ease;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            z-index: 1000;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .admin-sidebar.collapsed {
+            width: 70px;
+        }
+
+        .admin-sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .admin-sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 3px;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .sidebar-brand i {
+            color: #4299e1;
+            font-size: 1.5rem;
+            min-width: 30px;
+        }
+
+        .sidebar-brand h2 {
+            font-size: 1.2rem;
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+
+        .admin-sidebar.collapsed .sidebar-brand h2 {
+            opacity: 0;
+        }
+
+        .sidebar-toggle {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .sidebar-toggle:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .admin-sidebar.collapsed .sidebar-toggle i {
+            transform: rotate(180deg);
+        }
+
+        .admin-menu {
+            padding: 1rem 0;
+        }
+
+        .menu-item {
+            margin-bottom: 0.2rem;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+            color: #cbd5e0;
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .menu-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .menu-link.active {
+            background-color: rgba(66, 153, 225, 0.2);
+            color: white;
+            border-left: 3px solid #4299e1;
+        }
+
+        .menu-link i {
+            width: 24px;
+            margin-right: 12px;
+            font-size: 1.1rem;
+            min-width: 24px;
+        }
+
+        .menu-text {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            transition: opacity 0.3s;
+        }
+
+        .admin-sidebar.collapsed .menu-text {
+            opacity: 0;
+            width: 0;
+        }
+
+        .dropdown-arrow {
+            margin-left: auto;
+            transition: transform 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .menu-link.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .admin-sidebar.collapsed .dropdown-arrow {
+            display: none;
+        }
+
+        .submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .submenu.show {
+            max-height: 500px;
+        }
+
+        .submenu-link {
+            display: flex;
+            align-items: center;
+            padding: 0.7rem 1.5rem 0.7rem 3.5rem;
+            color: #a0aec0;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .submenu-link:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: white;
+            padding-left: 4rem;
+        }
+
+        .submenu-link.active {
+            color: #4299e1;
+            background-color: rgba(66, 153, 225, 0.1);
+        }
+
+        .submenu-link i {
+            margin-right: 10px;
+            font-size: 0.8rem;
+        }
+
+        .admin-sidebar.collapsed .submenu {
+            display: none;
+        }
+
+        .menu-link[data-tooltip] {
+            position: relative;
+        }
+
+        .admin-sidebar.collapsed .menu-link:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            left: 70px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #2d3748;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            white-space: nowrap;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Main Content */
+        .admin-main {
+            flex: 1;
+            margin-left: 260px;
+            transition: margin-left 0.3s ease;
+            min-height: 100vh;
+        }
+
+        .admin-main.expanded {
+            margin-left: 70px;
+        }
+
+        .admin-header {
+            background-color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left h1 {
+            font-size: 1.5rem;
+            color: #2d3748;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4299e1, #3182ce);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #4a5568;
+            font-size: 1.5rem;
+        }
+
+        body.dark-mode .mobile-menu-btn {
+            color: #e2e8f0;
+        }
+
+        /* Theme Toggle Switch */
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .theme-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .theme-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #cbd5e0;
+            transition: 0.3s;
+            border-radius: 24px;
+        }
+
+        .theme-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .theme-slider {
+            background-color: #4299e1;
+        }
+
+        input:checked + .theme-slider:before {
+            transform: translateX(26px);
+        }
+
+        .theme-icon {
+            font-size: 1.2rem;
+            color: #718096;
+        }
+
+        body.dark-mode .theme-icon {
+            color: #e2e8f0;
+        }
+
+        .theme-icon.sun {
+            color: #f6ad55;
+        }
+
+        .theme-icon.moon {
+            color: #4299e1;
+        }
+
+        .admin-content {
+            padding: 2rem 0;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.blue {
+            background: linear-gradient(135deg, #bee3f8, #90cdf4);
+            color: #2c5282;
+        }
+
+        .stat-icon.green {
+            background: linear-gradient(135deg, #c6f6d5, #9ae6b4);
+            color: #276749;
+        }
+
+        .stat-icon.orange {
+            background: linear-gradient(135deg, #fed7d7, #fc8181);
+            color: #742a2a;
+        }
+
+        .stat-icon.purple {
+            background: linear-gradient(135deg, #e9d8fd, #d6bcfa);
+            color: #553c9a;
+        }
+
+        .stat-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-info p {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        /* Card */
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+        }
+
+        .card-header h2 {
+            font-size: 1.3rem;
+            color: #2d3748;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            overflow-x: auto;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th, .table td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .table th {
+            background-color: #f7fafc;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .table tr:hover {
+            background-color: #f7fafc;
+        }
+
+        .table .actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .table .btn-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            color: white;
+            font-size: 0.9rem;
+            transition: transform 0.2s;
+        }
+
+        .table .btn-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status.published {
+            background-color: #c6f6d5;
+            color: #22543d;
+        }
+
+        .status.draft {
+            background-color: #fed7d7;
+            color: #742a2a;
+        }
+
+        .status.pending {
+            background-color: #feebc8;
+            color: #744210;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .admin-sidebar {
+                transform: translateX(-100%);
+            }
+
+            .admin-sidebar.mobile-active {
+                transform: translateX(0);
+            }
+
+            .admin-main {
+                margin-left: 0 !important;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-page">
+        <div class="login-container">
+            <div class="login-header">
+                <h1><i class="fas fa-newspaper"></i> BeritaPlus</h1>
+                <p>Admin Portal Berita</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Masukkan username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Masukkan password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Masuk</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="admin-layout" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <i class="fas fa-newspaper"></i>
+                    <h2>BeritaPlus</h2>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+            <ul class="admin-menu">
+                <li class="menu-item">
+                    <a href="#" class="menu-link active" data-page="dashboard" data-tooltip="Dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span class="menu-text">Dashboard</span>
+                    </a>
+                </li>
+                
+                <li class="menu-item">
+                    <div class="menu-link" data-page="berita" data-tooltip="Kelola Berita">
+                        <i class="fas fa-newspaper"></i>
+                        <span class="menu-text">Kelola Berita</span>
+                        <i class="fas fa-chevron-down dropdown-arrow"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li><a href="#" class="submenu-link" data-subpage="berita-list"><i class="fas fa-list"></i> Daftar Berita</a></li>
+                        <li><a href="#" class="submenu-link" data-subpage="berita-add"><i class="fas fa-plus"></i> Tambah Berita</a></li>
+                        <li><a href="#" class="submenu-link" data-subpage="berita-draft"><i class="fas fa-file-alt"></i> Draft</a></li>
+                    </ul>
+                </li>
+                
+                <li class="menu-item">
+                    <div class="menu-link" data-page="kategori" data-tooltip="Kategori">
+                        <i class="fas fa-tags"></i>
+                        <span class="menu-text">Kategori</span>
+                        <i class="fas fa-chevron-down dropdown-arrow"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li><a href="#" class="submenu-link" data-subpage="kategori-list"><i class="fas fa-list"></i> Daftar Kategori</a></li>
+                        <li><a href="#" class="submenu-link" data-subpage="kategori-add"><i class="fas fa-plus"></i> Tambah Kategori</a></li>
+                    </ul>
+                </li>
+                
+                <li class="menu-item">
+                    <a href="#" class="menu-link" data-page="penulis" data-tooltip="Penulis">
+                        <i class="fas fa-users"></i>
+                        <span class="menu-text">Penulis</span>
+                    </a>
+                </li>
+                
+                <li class="menu-item">
+                    <a href="#" class="menu-link" data-page="komentar" data-tooltip="Komentar">
+                        <i class="fas fa-comments"></i>
+                        <span class="menu-text">Komentar</span>
+                    </a>
+                </li>
+                
+                <li class="menu-item">
+                    <div class="menu-link" data-page="pengguna" data-tooltip="Pengguna">
+                        <i class="fas fa-user-cog"></i>
+                        <span class="menu-text">Pengguna</span>
+                        <i class="fas fa-chevron-down dropdown-arrow"></i>
+                    </div>
+                    <ul class="submenu">
+                        <li><a href="#" class="submenu-link" data-subpage="pengguna-list"><i class="fas fa-list"></i> Daftar Pengguna</a></li>
+                        <li><a href="#" class="submenu-link" data-subpage="pengguna-role"><i class="fas fa-user-shield"></i> Role & Permissions</a></li>
+                    </ul>
+                </li>
+                
+                <li class="menu-item">
+                    <a href="#" class="menu-link" data-page="pengaturan" data-tooltip="Pengaturan">
+                        <i class="fas fa-cog"></i>
+                        <span class="menu-text">Pengaturan</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main" id="adminMain">
+            <!-- Header -->
+            <header class="admin-header">
+                <div class="container header-content">
+                    <div class="header-left">
+                        <h1 id="pageTitle">Dashboard</h1>
+                    </div>
+                    <div class="header-right">
+                        <button class="mobile-menu-btn" id="mobileMenuBtn">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <div class="theme-toggle">
+                            <i class="fas fa-sun theme-icon sun"></i>
+                            <label class="theme-switch">
+                                <input type="checkbox" id="themeToggle">
+                                <span class="theme-slider"></span>
+                            </label>
+                            <i class="fas fa-moon theme-icon moon"></i>
+                        </div>
+                        <div class="user-info">
+                            <div class="user-avatar">AD</div>
+                            <div>
+                                <p style="font-weight: 600;">Admin User</p>
+                                <p style="font-size: 0.8rem; color: #718096;">Administrator</p>
+                            </div>
+                        </div>
+                        <button id="logoutBtn" class="btn btn-secondary">Keluar</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="container admin-content">
+                <!-- Dashboard Page -->
+                <div id="dashboardPage" class="page-content">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon blue">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalBerita">24</h3>
+                                <p>Total Berita</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalDilihat">5.2K</h3>
+                                <p>Total Dilihat</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange">
+                                <i class="fas fa-user-edit"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalPenulis">8</h3>
+                                <p>Penulis</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon purple">
+                                <i class="fas fa-comment"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalKomentar">156</h3>
+                                <p>Komentar</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Berita Terbaru</h2>
+                            <a href="#" class="btn btn-primary" data-page="berita">Lihat Semua</a>
+                        </div>
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Judul</th>
+                                        <th>Kategori</th>
+                                        <th>Penulis</th>
+                                        <th>Tanggal</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentNewsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Berita Page -->
+                <div id="beritaPage" class="page-content" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Daftar Berita</h2>
+                            <button id="addNewsBtn" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Tambah Berita
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Judul</th>
+                                        <th>Kategori</th>
+                                        <th>Penulis</th>
+                                        <th>Tanggal</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="newsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Pages -->
+                <div id="kategoriPage" class="page-content" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Kelola Kategori</h2>
+                        </div>
+                        <div class="card-body">
+                            <p>Halaman kategori dalam pengembangan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="penulisPage" class="page-content" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Kelola Penulis</h2>
+                        </div>
+                        <div class="card-body">
+                            <p>Halaman penulis dalam pengembangan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="komentarPage" class="page-content" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Kelola Komentar</h2>
+                        </div>
+                        <div class="card-body">
+                            <p>Halaman komentar dalam pengembangan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="penggunaPage" class="page-content" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Kelola Pengguna</h2>
+                        </div>
+                        <div class="card-body">
+                            <p>Halaman pengguna dalam pengembangan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="pengaturanPage" class="page-content" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Pengaturan</h2>
+                        </div>
+                        <div class="card-body">
+                            <p>Halaman pengaturan dalam pengembangan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Data
+        let newsData = [
+            {
+                id: 1,
+                title: "Debat Publik Calon Presiden Diprediksi Akan Mengubah Peta Politik Nasional",
+                category: "politik",
+                author: "Ahmad Fauzi",
+                date: "2023-10-15",
+                status: "published",
+                views: 1200
+            },
+            {
+                id: 2,
+                title: "Timnas Indonesia U-23 Siap Hadapi Turnamen Asia Tenggara",
+                category: "olahraga",
+                author: "Budi Santoso",
+                date: "2023-10-14",
+                status: "published",
+                views: 850
+            },
+            {
+                id: 3,
+                title: "Ekonomi Digital Indonesia Tumbuh 40% di Kuartal Ketiga",
+                category: "ekonomi",
+                author: "Citra Dewi",
+                date: "2023-10-13",
+                status: "draft",
+                views: 0
+            },
+            {
+                id: 4,
+                title: "Peluncuran Smartphone Terbaru dengan Teknologi AI Canggih",
+                category: "teknologi",
+                author: "Dedi Kurniawan",
+                date: "2023-10-12",
+                status: "published",
+                views: 1350
+            }
+        ];
+
+        // DOM Elements
+        const loginPage = document.getElementById('loginPage');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const loginForm = document.getElementById('loginForm');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const adminSidebar = document.getElementById('adminSidebar');
+        const adminMain = document.getElementById('adminMain');
+        const pageTitle = document.getElementById('pageTitle');
+        const themeToggle = document.getElementById('themeToggle');
+
+        // Pages
+        const dashboardPage = document.getElementById('dashboardPage');
+        const beritaPage = document.getElementById('beritaPage');
+        const kategoriPage = document.getElementById('kategoriPage');
+        const penulisPage = document.getElementById('penulisPage');
+        const komentarPage = document.getElementById('komentarPage');
+        const penggunaPage = document.getElementById('penggunaPage');
+        const pengaturanPage = document.getElementById('pengaturanPage');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load theme preference
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeToggle.checked = true;
+            }
+
+            // Theme Toggle
+            themeToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    document.body.classList.add('dark-mode');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    document.body.classList.remove('dark-mode');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+            
+            // Login
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                if (username === 'admin' && password === 'admin123') {
+                    loginPage.style.display = 'none';
+                    adminDashboard.style.display = 'flex';
+                    loadDashboard();
+                } else {
+                    alert('Username atau password salah! Coba admin / admin123');
+                }
+            });
+            
+            // Logout
+            logoutBtn.addEventListener('click', function() {
+                adminDashboard.style.display = 'none';
+                loginPage.style.display = 'flex';
+                loginForm.reset();
+            });
+            
+            // Sidebar Toggle
+            sidebarToggle.addEventListener('click', function() {
+                adminSidebar.classList.toggle('collapsed');
+                adminMain.classList.toggle('expanded');
+            });
+            
+            // Mobile Menu
+            mobileMenuBtn.addEventListener('click', function() {
+                adminSidebar.classList.toggle('mobile-active');
+            });
+            
+            // Menu Navigation
+            const menuLinks = document.querySelectorAll('.menu-link[data-page]');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    
+                    // Remove active from all
+                    document.querySelectorAll('.menu-link').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Toggle submenu
+                    const submenu = this.nextElementSibling;
+                    if (submenu && submenu.classList.contains('submenu')) {
+                        // Close all submenus first
+                        document.querySelectorAll('.submenu').forEach(s => {
+                            if (s !== submenu) s.classList.remove('show');
+                        });
+                        submenu.classList.toggle('show');
+                    } else {
+                        // If no submenu, navigate
+                        navigateToPage(page);
+                    }
+                });
+            });
+            
+            // Submenu Links
+            const submenuLinks = document.querySelectorAll('.submenu-link');
+            submenuLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    submenuLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const subpage = this.getAttribute('data-subpage');
+                    console.log('Navigate to:', subpage);
+                });
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!adminSidebar.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                    adminSidebar.classList.remove('mobile-active');
+                }
+            });
+        });
+        
+        function navigateToPage(page) {
+            // Hide all pages
+            dashboardPage.style.display = 'none';
+            beritaPage.style.display = 'none';
+            kategoriPage.style.display = 'none';
+            penulisPage.style.display = 'none';
+            komentarPage.style.display = 'none';
+            penggunaPage.style.display = 'none';
+            pengaturanPage.style.display = 'none';
+            
+            // Show selected page
+            const pageTitles = {
+                dashboard: 'Dashboard',
+                berita: 'Kelola Berita',
+                kategori: 'Kelola Kategori',
+                penulis: 'Kelola Penulis',
+                komentar: 'Kelola Komentar',
+                pengguna: 'Kelola Pengguna',
+                pengaturan: 'Pengaturan'
+            };
+            
+            pageTitle.textContent = pageTitles[page] || 'Admin';
+            
+            if (page === 'dashboard') {
+                dashboardPage.style.display = 'block';
+                loadDashboard();
+            } else if (page === 'berita') {
+                beritaPage.style.display = 'block';
+                loadNewsTable();
+            } else if (page === 'kategori') {
+                kategoriPage.style.display = 'block';
+            } else if (page === 'penulis') {
+                penulisPage.style.display = 'block';
+            } else if (page === 'komentar') {
+                komentarPage.style.display = 'block';
+            } else if (page === 'pengguna') {
+                penggunaPage.style.display = 'block';
+            } else if (page === 'pengaturan') {
+                pengaturanPage.style.display = 'block';
+            }
+            
+            // Close mobile menu
+            adminSidebar.classList.remove('mobile-active');
+        }
+        
+        function loadDashboard() {
+            document.getElementById('totalBerita').textContent = newsData.length;
+            const totalViews = newsData.reduce((sum, news) => sum + news.views, 0);
+            document.getElementById('totalDilihat').textContent = formatNumber(totalViews);
+            
+            const authors = [...new Set(newsData.map(news => news.author))];
+            document.getElementById('totalPenulis').textContent = authors.length;
+            
+            loadRecentNews();
+        }
+        
+        function loadRecentNews() {
+            const tbody = document.getElementById('recentNewsTable');
+            tbody.innerHTML = '';
+            
+            const recent = newsData.slice(0, 5);
+            recent.forEach(news => {
+                const row = `
+                    <tr>
+                        <td>${news.title}</td>
+                        <td>${formatCategory(news.category)}</td>
+                        <td>${news.author}</td>
+                        <td>${formatDate(news.date)}</td>
+                        <td><span class="status ${news.status}">${formatStatus(news.status)}</span></td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+        
+        function loadNewsTable() {
+            const tbody = document.getElementById('newsTable');
+            tbody.innerHTML = '';
+            
+            newsData.forEach(news => {
+                const row = `
+                    <tr>
+                        <td>${news.title}</td>
+                        <td>${formatCategory(news.category)}</td>
+                        <td>${news.author}</td>
+                        <td>${formatDate(news.date)}</td>
+                        <td><span class="status ${news.status}">${formatStatus(news.status)}</span></td>
+                        <td>
+                            <div class="actions">
+                                <button class="btn-icon btn-warning"><i class="fas fa-edit"></i></button>
+                                <button class="btn-icon btn-danger"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+        
+        function formatCategory(cat) {
+            const cats = {
+                politik: 'Politik',
+                olahraga: 'Olahraga',
+                ekonomi: 'Ekonomi',
+                teknologi: 'Teknologi'
+            };
+            return cats[cat] || cat;
+        }
+        
+        function formatStatus(status) {
+            const statuses = {
+                published: 'Publik',
+                draft: 'Draft',
+                pending: 'Tunda'
+            };
+            return statuses[status] || status;
+        }
+        
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+        
+        function formatNumber(num) {
+            if (num >= 1000) {
+                return (num / 1000).toFixed(1) + 'K';
+            }
+            return num.toString();
+        }
+    </script>
+</body>
+</html>
